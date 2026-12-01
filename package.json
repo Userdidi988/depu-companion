@@ -1,0 +1,19 @@
+{
+  "name": "depu-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "德扑伴侣 App shell for the review demo.",
+  "scripts": {
+    "build:web": "node scripts/prepare-capacitor-assets.js",
+    "llm:export": "node scripts/export-llm-requests.js",
+    "llm:check": "node scripts/check-llm-config.js",
+    "llm:measure:prompt": "node scripts/measure-llm-prompt.js",
+    "api:mock": "node server/mock-llm-server.js",
+    "api:proxy": "node server/llm-proxy-server.js"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/cli": "^8.5.2",
+    "@capacitor/core": "^8.5.2"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "com.depupartner.app",
+  "appName": "德扑伴侣",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

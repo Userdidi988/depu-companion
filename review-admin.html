@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>内测牌库后台 - 德扑伴侣</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="news-admin.css" />
+    <link rel="stylesheet" href="review-admin.css?v=official-snapshot-v1" />
+  </head>
+  <body class="admin-body review-admin-body">
+    <main class="admin-shell">
+      <header class="admin-topbar panel">
+        <div class="brand compact-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span>A</span>
+            <span>K</span>
+          </div>
+          <div>
+            <p class="eyebrow">内测牌库后台</p>
+            <h1>德扑伴侣</h1>
+          </div>
+        </div>
+        <div class="admin-topnote">
+          <strong>归档、质检、导出</strong>
+          <span>这里不进入普通客户端，只用于内部测试和样本整理。</span>
+        </div>
+        <div class="review-admin-actions">
+          <button class="secondary-button" type="button" data-refresh-reviews>刷新</button>
+          <button class="ghost-button" type="button" data-download-reviews>下载JSON</button>
+          <a class="ghost-button admin-link" href="news-admin.html">管理员登录</a>
+          <a class="ghost-button admin-link" href="index.html">返回客户端</a>
+        </div>
+      </header>
+
+      <section class="admin-metrics">
+        <article class="panel admin-metric">
+          <span>归档牌局</span>
+          <strong data-review-total>0</strong>
+          <small>后台已保存样本</small>
+        </article>
+        <article class="panel admin-metric">
+          <span>训练候选</span>
+          <strong data-review-training>0</strong>
+          <small>可进入样本池</small>
+        </article>
+        <article class="panel admin-metric">
+          <span>模型接管</span>
+          <strong data-review-model-applied>0</strong>
+          <small>真实模型生成</small>
+        </article>
+        <article class="panel admin-metric">
+          <span>模型状态</span>
+          <strong data-review-model>检查中</strong>
+          <small data-review-model-detail>等待后台响应</small>
+        </article>
+      </section>
+
+      <section class="panel intake-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">内测闭环</p>
+            <h3>本地测试是否真正生效</h3>
+          </div>
+          <span class="status-pill" data-intake-overall>检查中</span>
+        </div>
+        <div class="intake-flow" data-intake-flow></div>
+      </section>
+
+      <section class="review-admin-layout">
+        <aside class="panel admin-list-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">样本池</p>
+              <h3>最近归档</h3>
+            </div>
+            <span class="status-pill" data-review-latest>暂无</span>
+          </div>
+          <div class="review-admin-filter">
+            <label>
+              <span>读取数量</span>
+              <select data-review-limit>
+                <option value="20">最近20手</option>
+                <option value="50">最近50手</option>
+                <option value="100">最近100手</option>
+              </select>
+            </label>
+            <label>
+              <span>状态筛选</span>
+              <select data-review-status-filter>
+                <option value="all">全部样本</option>
+                <option value="training">训练候选</option>
+                <option value="review">需复核</option>
+                <option value="model">模型接管</option>
+                <option value="fallback">轻量兜底</option>
+              </select>
+            </label>
+          </div>
+          <div class="admin-list review-admin-list" data-review-list></div>
+        </aside>
+
+        <section class="panel review-detail-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">样本详情</p>
+              <h3 data-review-title>等待选择</h3>
+            </div>
+            <span class="status-pill" data-review-source>后台</span>
+          </div>
+
+          <div class="review-detail-grid">
+            <article>
+              <span>位置与手牌</span>
+              <strong data-review-hand>暂无</strong>
+            </article>
+            <article>
+              <span>公共牌</span>
+              <strong data-review-board>暂无</strong>
+            </article>
+            <article>
+              <span>最佳行动</span>
+              <strong data-review-action>暂无</strong>
+            </article>
+            <article>
+              <span>质量状态</span>
+              <strong data-review-quality>暂无</strong>
+            </article>
+          </div>
+
+          <div class="review-detail-section model-decision-section">
+            <div class="section-headline">
+              <span>模型判断摘要</span>
+              <small>先读结论，再核对依据</small>
+            </div>
+            <div class="model-decision" data-review-decision>暂无模型判断。</div>
+          </div>
+
+          <details class="review-audit-details">
+            <summary>审计附件</summary>
+            <p>仅用于排查问题，不参与正式报告展示。</p>
+            <div class="review-detail-section">
+              <div class="section-headline"><span>闭环检查</span></div>
+              <div class="intake-checklist" data-review-intake>暂无闭环结果。</div>
+            </div>
+            <div class="review-detail-section">
+              <div class="section-headline"><span>用户原始输入</span></div>
+              <pre data-review-raw>选择左侧牌局后查看。</pre>
+            </div>
+            <div class="review-detail-section">
+              <div class="section-headline"><span>结构质检</span></div>
+              <div class="review-qa" data-review-qa>暂无质检结果。</div>
+            </div>
+            <div class="review-detail-section">
+              <div class="section-headline"><span>完整行动线</span></div>
+              <div class="action-timeline" data-review-actions>暂无行动线。</div>
+            </div>
+          </details>
+
+        </section>
+
+        <aside class="panel admin-agent-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">后台边界</p>
+              <h3>内测规则</h3>
+            </div>
+            <span class="status-pill">内部</span>
+          </div>
+          <div class="agent-job-list">
+            <article>
+              <span>客户端</span>
+              <strong>只输入、确认、看报告</strong>
+              <small>普通用户不会看到后台导出入口。</small>
+            </article>
+            <article>
+              <span>后台牌库</span>
+              <strong>保留原文和报告快照</strong>
+              <small>用于质检、训练数据整理和问题回溯。</small>
+            </article>
+            <article>
+              <span>下一阶段</span>
+              <strong>多人内测前再加权限</strong>
+              <small>正式开放前需要后台账号、口令和云数据库隔离。</small>
+            </article>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+<script src="review-admin.js?v=official-snapshot-v1"></script>
+  </body>
+</html>

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>德扑伴侣 - 德州扑克复盘工具演示版</title>
+  <link rel="stylesheet" href="styles.css?v=report-hierarchy-v2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="main-panel">
+        <section class="topbar">
+          <div class="brand compact-brand">
+            <div class="brand-mark" aria-hidden="true">
+              <span>A</span>
+              <span>K</span>
+            </div>
+            <div>
+              <p class="eyebrow">积分局复盘</p>
+              <h1>德扑伴侣</h1>
+            </div>
+          </div>
+          <div class="top-title">
+            <p class="eyebrow">演示版 v0.1</p>
+            <h2>德州扑克复盘与赛事资讯</h2>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" title="导入牌局" type="button">＋</button>
+            <button class="primary-button" type="button" data-view-target="desk">开始复盘</button>
+          </div>
+        </section>
+
+        <section class="view" id="news">
+          <div class="news-layout">
+            <header class="news-header">
+              <div>
+                <p class="eyebrow">德州资讯</p>
+                <h3>赛事与牌坛动态</h3>
+                <span>公开赛程与牌坛新闻，按发布时间持续更新。</span>
+              </div>
+              <div class="news-published-count">
+                <strong data-news-published-count>0</strong>
+                <span>条已发布</span>
+              </div>
+            </header>
+
+            <nav class="news-tabs" data-news-filters aria-label="资讯栏目">
+              <button class="active" type="button" data-news-filter="德扑新闻" aria-pressed="true">德扑新闻</button>
+              <button type="button" data-news-filter="赛事预告" aria-pressed="false">赛事预告</button>
+            </nav>
+
+            <section class="news-feature" data-news-headlines aria-label="重点资讯"></section>
+
+            <section class="news-feed-section">
+              <div class="news-section-head">
+                <div>
+                  <p class="eyebrow">最新发布</p>
+                  <h3 data-news-section-title>德扑新闻</h3>
+                </div>
+                <span data-news-result-count>0 条</span>
+              </div>
+              <div class="news-feed" data-news-feed></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view active" id="desk">
+          <section class="review-entry">
+            <div class="entry-title">
+              <p class="eyebrow">开始复盘</p>
+              <h3>把这手牌告诉我</h3>
+              <span>支持文字和语音。请在牌局描述中确认无误后生成报告。</span>
+            </div>
+
+            <div class="entry-methods" aria-label="录入方式">
+              <button class="entry-method" type="button" data-input-mode="text">
+                <span class="entry-icon entry-icon-text" aria-hidden="true"></span>
+                <strong>文字</strong>
+                <span>描述行动线</span>
+              </button>
+              <button class="entry-method" type="button" data-input-mode="voice">
+                <span class="entry-icon entry-icon-voice" aria-hidden="true"></span>
+                <strong>语音</strong>
+              </button>
+            </div>
+
+            <div class="input-state" data-input-state hidden>
+              <strong data-input-state-title>等待输入</strong>
+              <span data-input-state-text>识别后的文字会出现在牌局描述里。</span>
+            </div>
+
+            <label class="text-entry compact" hidden>
+              <span>牌局描述</span>
+              <div class="hand-editor" data-hand-editor contenteditable="true" role="textbox" aria-multiline="true"></div>
+              <small class="opponent-memory-hint">建议给对手命名或编号，例如“对手是老王 / 3号玩家”。未命名时只生成本手临时画像，不写入长期记忆。</small>
+            </label>
+          </section>
+        </section>
+
+        <section class="view" id="review">
+          <div class="report-layout report-lite">
+            <section class="report-hero panel">
+              <div>
+                <p class="eyebrow">报告</p>
+                <h3 data-report-title>CO vs BTN 3bet底池，翻牌顶对防守</h3>
+                <span data-report-subtitle>系统已结合当前牌局、GTO基准、对手记忆和你的长期漏洞生成建议。</span>
+                <div class="report-mini-line">
+                  <strong data-report-hero>CO A♠Q♠</strong>
+                  <strong data-report-board>Q♥ 7♦ 2♣</strong>
+                  <strong data-report-villain>BTN BTN玩家</strong>
+                  <strong data-report-parser>轻量解析</strong>
+                </div>
+                <p class="report-assumption" data-report-assumptions hidden></p>
+              </div>
+              <div class="final-advice-card">
+                <span>最终建议</span>
+                <strong data-final-advice>按计划防守，动态转牌重新评估。</strong>
+              </div>
+            </section>
+
+            <section class="panel report-analysis">
+              <section class="report-read-first">
+                <div class="report-read-first-head">
+                  <div>
+                    <p class="eyebrow">先看这里</p>
+                    <h4>这手牌最重要的判断</h4>
+                  </div>
+                  <span>结论优先</span>
+                </div>
+
+                <div class="decision-block">
+                  <span class="decision-label" data-decision-label>核心矛盾</span>
+                  <h4 data-core-conflict>顶对好踢脚 vs 动态面持续压力</h4>
+                  <p data-professional-analysis>这手牌先判断整条下注线，再判断单张牌力。不要只看最后一口价。</p>
+                </div>
+
+                <div class="key-errors-card">
+                  <span>值得复盘的地方</span>
+                  <ul data-key-errors>
+                    <li>没有把转牌变化重新计入对手范围。</li>
+                    <li>把跟注理解成一路跟到底。</li>
+                  </ul>
+                </div>
+              </section>
+
+              <section class="report-route-section">
+                <div class="report-section-head">
+                  <div>
+                    <p class="eyebrow">关键行动路线</p>
+                    <h4>把结论落到行动上</h4>
+                  </div>
+                  <span class="plan-badge">最多 3 条</span>
+                </div>
+                <p class="route-heading" data-route-heading>只保留会改变底池规模、范围判断或长期结果的决策节点。</p>
+                <div class="route-list route-list-primary" data-action-route>
+                  <article>
+                    <i>1</i>
+                    <div>
+                      <span>当前节点</span>
+                      <strong>过牌跟注</strong>
+                      <small>保留对手空气牌，保护我方跟注范围。</small>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <div class="coach-note" data-report-coach>
+                <span data-reminder-tone>纪律提醒</span>
+                <strong>先守住正确决策，结果会回到长期里。</strong>
+              </div>
+
+              <details class="report-details">
+                <summary>查看策略依据和调整条件</summary>
+
+                <div class="report-thought-grid">
+                  <div class="thought-card gto-thought">
+                    <span>GTO基准</span>
+                    <strong data-gto-action>按最低防守频率保留继续范围</strong>
+                    <details class="thought-details">
+                      <summary>查看理论依据</summary>
+                      <p data-gto-reason>标准打法先保证范围不被过度攻击，再根据牌面变化降频。</p>
+                    </details>
+                  </div>
+                  <div class="thought-card exploit-thought">
+                    <span data-exploit-title>针对对手的调整</span>
+                    <strong data-exploit-action>针对对手习惯微调</strong>
+                    <details class="thought-details">
+                      <summary>查看实战依据</summary>
+                      <p data-exploit-reason>如果对手偏价值，就比GTO更果断弃牌；如果他过度施压，再提高抓诈频率。</p>
+                    </details>
+                  </div>
+                </div>
+
+                  <div class="report-section plan-change-section">
+                    <div class="report-section-head">
+                      <div>
+                        <p class="eyebrow">什么时候改变计划</p>
+                        <h4>出现这些条件时，再改变主线</h4>
+                      </div>
+                    </div>
+                    <div class="plan-change-list" data-plan-changes>
+                      <article>
+                        <span>如果对手偏激进</span>
+                        <strong>保留更多抓诈组合，但不要扩大底池。</strong>
+                      </article>
+                      <article>
+                        <span>如果对手偏价值</span>
+                        <strong>河牌大注降低英雄跟注频率。</strong>
+                      </article>
+                    </div>
+                  </div>
+
+                  <div class="memory-point-card">
+                    <span>带走一句话</span>
+                    <strong data-memory-point>顶对好踢脚面对小注，先防守范围，不急着加注证明自己。</strong>
+                  </div>
+
+                  <div class="report-section">
+                    <p class="eyebrow">报告标签</p>
+                    <div class="report-tags" data-report-tags>
+                      <span>3bet底池</span>
+                      <span>翻牌防守</span>
+                      <span>顶对好踢脚</span>
+                    </div>
+                  </div>
+
+                  <details class="source-details">
+                    <summary>查看原始牌局描述</summary>
+                    <div class="raw-question" data-player-question>暂无原始提问。</div>
+                  </details>
+              </details>
+            </section>
+
+            <section class="panel report-feedback" aria-labelledby="report-feedback-title">
+              <div class="report-feedback-head">
+                <div>
+                  <p class="eyebrow">测试反馈</p>
+                  <h4 id="report-feedback-title">这份复盘对你有帮助吗？</h4>
+                </div>
+                <span>只保存在这台设备</span>
+              </div>
+              <div class="feedback-choice-row" aria-label="帮助程度">
+                <button type="button" data-report-feedback-helpful="很有帮助">很有帮助</button>
+                <button type="button" data-report-feedback-helpful="一般">一般</button>
+                <button type="button" data-report-feedback-helpful="不太对">不太对</button>
+              </div>
+              <form data-report-feedback-form>
+                <label>
+                  <span>主要问题（可选）</span>
+                  <select name="issue">
+                    <option value="">没有特别问题</option>
+                    <option value="牌局理解错了">牌局理解错了</option>
+                    <option value="建议不够清楚">建议不够清楚</option>
+                    <option value="GTO部分看不懂">GTO部分看不懂</option>
+                    <option value="结论不符合实战">结论不符合实战</option>
+                    <option value="输入过程麻烦">输入过程麻烦</option>
+                    <option value="其他">其他</option>
+                  </select>
+                </label>
+                <label>
+                  <span>补充一句（可选）</span>
+                  <input name="note" type="text" maxlength="500" placeholder="例如：转牌行动理解错了" />
+                </label>
+                <button class="secondary-button" type="submit">提交反馈</button>
+              </form>
+              <p class="report-feedback-status" data-report-feedback-status role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="library">
+          <div class="library-layout">
+            <section class="panel library-main">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">牌库</p>
+                  <h3>已复盘牌局</h3>
+                </div>
+                <span class="status-pill" data-library-count>0 手牌</span>
+              </div>
+
+              <div class="library-filters">
+                <button class="active" type="button" data-filter="全部">全部</button>
+                <button type="button" data-filter="3bet底池">3bet底池</button>
+                <button type="button" data-filter="顶对">顶对</button>
+                <button type="button" data-filter="大注压力">大注压力</button>
+                <button type="button" data-filter="已收藏">已收藏</button>
+              </div>
+
+              <div class="hand-library" data-hand-library>
+                <article>
+                  <strong>暂无牌局</strong>
+                  <span>从复盘模块生成报告后，牌局会自动归档到这里。</span>
+                </article>
+              </div>
+            </section>
+
+            <aside class="panel library-side">
+              <p class="eyebrow">牌库摘要</p>
+              <h3>复盘资产</h3>
+              <div class="library-stat">
+                <span>累计牌局</span>
+                <strong data-library-total>0</strong>
+              </div>
+              <div class="library-stat">
+                <span>高频标签</span>
+                <strong data-library-top-tag>暂无</strong>
+              </div>
+              <div class="library-stat">
+                <span>最近对手</span>
+                <strong data-library-villain>暂无</strong>
+              </div>
+              <div class="library-stat">
+                <span>画像数量</span>
+                <strong data-opponent-count>0</strong>
+              </div>
+              <div class="library-stat">
+                <span>重点对手</span>
+                <strong data-opponent-focus>等待积累</strong>
+              </div>
+              <div class="library-stat">
+                <span>本周重点</span>
+                <strong data-library-focus>等待生成</strong>
+              </div>
+              <section class="opponent-profile-summary" data-opponent-profile-card>
+                <div class="opponent-profile-head">
+                  <span>对</span>
+                  <div>
+                    <small>重点对手画像</small>
+                    <strong>等待积累</strong>
+                  </div>
+                </div>
+                <p>生成复盘后，这里会显示对手的长期倾向。</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="memory">
+          <div class="memory-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">账户中心</p>
+                  <h3>我的账户</h3>
+                </div>
+                <span class="status-pill">VIP有效</span>
+              </div>
+
+              <div class="account-profile">
+                <div class="avatar-mark">河</div>
+                <div>
+                  <strong>德扑伴侣用户</strong>
+                  <span>ID：HP-2026-001 · 积分局复盘</span>
+                </div>
+              </div>
+
+              <div class="memory-stats">
+                <div>
+                  <span>已复盘</span>
+                  <strong><span data-memory-count>0</span>手</strong>
+                </div>
+                <div>
+                  <span>已收藏</span>
+                  <strong><span data-memory-favorite-count>0</span>手</strong>
+                </div>
+                <div>
+                  <span>高频标签</span>
+                  <strong data-memory-top-tag>暂无</strong>
+                </div>
+              </div>
+
+              <div class="focus-card">
+                <span>本周学习重点</span>
+                <strong data-memory-focus-text>完成一次复盘后，这里会生成你的近期重点。</strong>
+              </div>
+
+              <div class="quota-card">
+                <div>
+                  <span>本月使用进度</span>
+                  <strong><span data-quota-used>0</span>/100</strong>
+                </div>
+                <div class="quota-track" aria-hidden="true">
+                  <span data-quota-bar></span>
+                </div>
+              </div>
+
+              <div class="settings-list">
+                <article>
+                  <div>
+                    <strong>会员到期</strong>
+                    <span>2026-12-31 · VIP试用</span>
+                  </div>
+                </article>
+                <article>
+                  <div>
+                    <strong>复盘偏好</strong>
+                    <span>默认积分局 / 中文解释 / 保留BTN、CO、3bet等常用术语</span>
+                  </div>
+                </article>
+                <article>
+                  <div>
+                    <strong>数据与隐私</strong>
+                    <span>牌局记录默认私有保存，后续支持云端备份</span>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel opponent-panel">
+              <p class="eyebrow">应用信息</p>
+              <h3>版本与服务</h3>
+              <div class="info-card">
+                <span>版本</span>
+                <div>
+                  <strong>演示版 v0.1</strong>
+                  <small>当前为本地Demo，后续接入账户、云数据库和AI服务。</small>
+                </div>
+              </div>
+              <div class="info-card">
+                <span>套餐</span>
+                <div>
+                  <strong>VIP试用</strong>
+              <small>包含文字与语音复盘、报告生成和本地记录。</small>
+                </div>
+              </div>
+              <div class="support-list">
+                <button class="ghost-button full" type="button">通知设置</button>
+                <button class="ghost-button full" type="button">检查更新</button>
+                <button class="ghost-button full" type="button">联系客服</button>
+              </div>
+              <div class="legal-note">
+                <strong>使用边界</strong>
+                <span>本工具用于赛后复盘、学习和资讯浏览，不提供实时牌局辅助。</span>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="底部模块">
+        <button class="nav-item" data-view="news" type="button">
+          <span class="nav-icon">讯</span>
+          <span>资讯</span>
+        </button>
+        <button class="nav-item" data-view="library" type="button">
+          <span class="nav-icon">库</span>
+          <span>牌库</span>
+        </button>
+        <button class="nav-item primary-nav active" data-view="desk" type="button">
+          <span class="nav-icon">复</span>
+          <span>复盘</span>
+        </button>
+        <button class="nav-item" data-view="review" type="button">
+          <span class="nav-icon">报</span>
+          <span>报告</span>
+        </button>
+        <button class="nav-item" data-view="memory" type="button">
+          <span class="nav-icon">我</span>
+          <span>我的</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="poker-engine.js?v=strength-sync-v1"></script>
+    <script src="news-store.js?v=news-agent-v3"></script>
+    <script src="memory-store.js?v=review-archive-v1"></script>
+    <script src="feedback-store.js?v=local-feedback-v1"></script>
+    <script src="street-semantics.js?v=semantic-hints-v1"></script>
+    <script src="review-version.js?v=stable-report-v2"></script>
+    <script src="quality-classifier.js?v=clarify-route-v1"></script>
+  <script src="hand-schema.js?v=default-review-v2"></script>
+  <script src="poker-vocabulary.js?v=suit-vocabulary-v1"></script>
+  <script src="facts-audit.js?v=facts-audit-v5"></script>
+    <script src="report-builder.js?v=decision-node-v1"></script>
+  <script src="llm-adapter.js?v=decision-node-v1"></script>
+  <script src="hand-parser.js?v=card-normalization-v4"></script>
+    <script src="hand-fixtures.js?v=llm-report-v1"></script>
+  <script src="app.js?v=clarification-gate-v3"></script>
+    <script src="quality-suite.js?v=llm-report-v1"></script>
+  </body>
+</html>

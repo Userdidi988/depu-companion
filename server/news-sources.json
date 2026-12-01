@@ -1,0 +1,48 @@
+{
+  "enabled": true,
+  "scheduleTimezone": "Asia/Shanghai",
+  "scheduleHours": [11, 20],
+  "maxDraftsPerRun": 3,
+  "maxDraftsPerSource": 1,
+  "maxCandidatesPerSource": 6,
+  "maxAgeDays": 45,
+  "sources": [
+    {
+      "id": "dzpknews-cn",
+      "name": "中扑网",
+      "priority": 1,
+      "type": "html",
+      "url": "https://dzpknews.com/",
+      "allowedHosts": ["dzpknews.com", "www.dzpknews.com"],
+      "includePath": "^/(p|live)/[0-9]+$"
+    },
+    {
+      "id": "cpg-official",
+      "name": "CPG中国海南国际扑克大赛官网",
+      "priority": 1,
+      "type": "cpg-api",
+      "url": "https://m.chinapokergames.com/api/v1/news/list",
+      "detailUrl": "https://m.chinapokergames.com/api/v1/news/show",
+      "siteUrl": "https://www.chinapokergames.com/",
+      "allowedHosts": ["www.chinapokergames.com", "chinapokergames.com", "mp.weixin.qq.com"]
+    },
+    {
+      "id": "apt-cn",
+      "name": "APT 中文新闻",
+      "priority": 2,
+      "type": "html",
+      "url": "https://www.theasianpokertour.com/zh-cn/news",
+      "allowedHosts": ["www.theasianpokertour.com", "theasianpokertour.com"],
+      "includePath": "^/zh-cn/news/.+"
+    },
+    {
+      "id": "wsop-news",
+      "name": "WSOP 官方新闻",
+      "priority": 2,
+      "type": "html",
+      "url": "https://www.wsop.com/",
+      "allowedHosts": ["www.wsop.com", "wsop.com"],
+      "includePath": "^/news/.+"
+    }
+  ]
+}

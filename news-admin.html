@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>资讯后台 - 德扑伴侣</title>
+    <link rel="stylesheet" href="styles.css?v=news-agent-v3" />
+    <link rel="stylesheet" href="news-admin.css?v=feedback-summary-v1" />
+  </head>
+  <body class="admin-body">
+    <section class="admin-login panel" data-admin-login>
+      <p class="eyebrow">资讯后台</p>
+      <h1>管理员登录</h1>
+      <p>只有登录后才能查看草稿、审核和发布内容。</p>
+      <form data-admin-login-form>
+        <label>
+          <span>账号</span>
+          <input name="username" type="text" autocomplete="username" required value="admin" />
+        </label>
+        <label>
+          <span>密码</span>
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button class="primary-button" type="submit">登录后台</button>
+        <p class="admin-feedback" data-login-feedback role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <main class="admin-shell" data-admin-app hidden>
+      <header class="admin-topbar panel">
+        <div class="brand compact-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span>A</span>
+            <span>K</span>
+          </div>
+          <div>
+            <p class="eyebrow">资讯后台</p>
+            <h1>德扑伴侣</h1>
+          </div>
+        </div>
+        <div class="admin-topnote">
+          <strong>采集、审核、发布</strong>
+          <span>智能体只生成草稿，人工审核后才进入客户端资讯页。</span>
+        </div>
+        <div class="admin-top-actions">
+          <a class="ghost-button admin-link" href="index.html">返回客户端</a>
+          <button class="ghost-button" type="button" data-admin-logout>退出登录</button>
+        </div>
+      </header>
+
+      <section class="admin-metrics">
+        <article class="panel admin-metric">
+          <span>草稿</span>
+          <strong data-admin-draft-count>0</strong>
+          <small>人工录入或智能体生成</small>
+        </article>
+        <article class="panel admin-metric">
+          <span>待审核</span>
+          <strong data-admin-review-count>0</strong>
+          <small>核验来源后发布</small>
+        </article>
+        <article class="panel admin-metric">
+          <span>已发布</span>
+          <strong data-admin-published-count>0</strong>
+          <small>客户端可见内容</small>
+        </article>
+      </section>
+
+      <section class="admin-layout">
+        <aside class="panel admin-list-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">内容池</p>
+              <h3>资讯列表</h3>
+            </div>
+            <button class="secondary-button" type="button" data-new-draft>新建</button>
+          </div>
+          <div class="admin-tabs" aria-label="筛选状态">
+            <button class="active" type="button" data-admin-filter="all">全部</button>
+            <button type="button" data-admin-filter="draft">草稿</button>
+            <button type="button" data-admin-filter="review">待审</button>
+            <button type="button" data-admin-filter="published">已发</button>
+          </div>
+          <div class="admin-list" data-admin-list></div>
+        </aside>
+
+        <section class="panel admin-editor-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">编辑审核</p>
+              <h3 data-editor-heading>新建资讯</h3>
+            </div>
+            <span class="status-pill" data-editor-status>草稿</span>
+          </div>
+
+          <section class="agent-intake" aria-labelledby="agent-intake-title">
+            <div class="agent-intake-heading">
+              <div>
+                <p class="eyebrow">定时资讯 Agent</p>
+                <h4 id="agent-intake-title">自动巡检，等待人工审核</h4>
+              </div>
+              <span class="status-pill" data-agent-run-state>正在读取状态</span>
+            </div>
+            <div class="agent-schedule-grid">
+              <div><span>上次巡检</span><strong data-agent-last-run>尚未运行</strong></div>
+              <div><span>下次巡检</span><strong data-agent-next-run>等待安排</strong></div>
+              <div><span>本轮结果</span><strong data-agent-last-result>暂无记录</strong></div>
+            </div>
+            <div class="agent-schedule-actions">
+              <p class="agent-intake-note">系统定时读取白名单来源，只生成草稿；发布权始终由你掌握。</p>
+              <button class="secondary-button" type="button" data-agent-run-now>立即巡检</button>
+            </div>
+            <p class="admin-feedback agent-feedback" data-agent-feedback role="status" aria-live="polite"></p>
+            <div class="agent-review" data-agent-review hidden>
+              <div class="agent-review-summary">
+                <div>
+                  <span>来源识别</span>
+                  <strong data-agent-source-title>等待生成</strong>
+                  <small data-agent-source-meta></small>
+                </div>
+                <span class="status-pill" data-agent-confidence>待判断</span>
+              </div>
+              <div class="agent-review-columns">
+                <div>
+                  <strong>需要人工确认</strong>
+                  <ul data-agent-warnings></ul>
+                </div>
+                <div>
+                  <strong>事实检查</strong>
+                  <div class="agent-checks" data-agent-checks></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <form class="admin-form" data-news-form>
+            <input type="hidden" name="id" />
+            <div class="form-grid">
+              <label>
+                <span>标题</span>
+                <input name="title" type="text" placeholder="例如：华语选手闯入主赛决赛桌" />
+              </label>
+              <label>
+                <span>分类</span>
+                <select name="category">
+                  <option>赛事预告</option>
+                  <option>德扑新闻</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>封面图片链接</span>
+              <input name="imageUrl" type="url" placeholder="智能体会优先读取来源页公开图片，也可以人工替换" />
+            </label>
+
+            <div class="form-grid">
+              <label>
+                <span>来源</span>
+                <input name="source" type="text" placeholder="赛事官网 / 合作方投稿 / 公开信息整理" />
+              </label>
+              <label>
+                <span>来源链接</span>
+                <input name="sourceUrl" type="url" placeholder="赛事官网或公开新闻链接" />
+              </label>
+            </div>
+
+            <label>
+              <span>摘要</span>
+              <textarea name="summary" placeholder="客户端资讯卡片展示的短摘要"></textarea>
+            </label>
+
+              <label>
+                <span>正文草稿</span>
+              <textarea name="body" class="body-input" placeholder="后台编辑区。赛事预告可包含赛事介绍；新闻和赛程都必须核验公开来源。"></textarea>
+              </label>
+
+            <div class="form-grid">
+              <label>
+                <span>标签</span>
+                <input name="tags" type="text" placeholder="用逗号分隔，例如：赛事预告,海报,德扑新闻" />
+              </label>
+              <label class="check-row">
+                <input name="pinned" type="checkbox" />
+                <span>置顶为头条</span>
+              </label>
+            </div>
+
+            <div class="admin-actions">
+              <button class="secondary-button" type="button" data-save-draft>保存草稿</button>
+              <button class="ghost-button" type="button" data-submit-review>提交审核</button>
+              <button class="primary-button" type="button" data-publish-news>发布到客户端</button>
+              <button class="ghost-button danger-button" type="button" data-delete-news>删除当前</button>
+            </div>
+            <section class="review-feedback" aria-labelledby="review-feedback-title">
+              <div>
+                <p class="eyebrow">审核反馈</p>
+                <h4 id="review-feedback-title">退回草稿，留下原因</h4>
+                <p>退回内容不会发布。原因会保留在这条草稿中，方便之后集中优化 Agent。</p>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>退回原因</span>
+                  <select name="returnReason">
+                    <option value="">请选择原因</option>
+                    <option value="内容已过期">内容已过期</option>
+                    <option value="与已有内容重复">与已有内容重复</option>
+                    <option value="信息不完整或无法核验">信息不完整或无法核验</option>
+                    <option value="标题或摘要不合适">标题或摘要不合适</option>
+                    <option value="不值得发布">不值得发布</option>
+                    <option value="其他">其他</option>
+                  </select>
+                </label>
+                <label>
+                  <span>补充备注（可选）</span>
+                  <input name="returnNote" type="text" placeholder="例如：赛事日期不明确，暂不采用" />
+                </label>
+              </div>
+              <button class="ghost-button danger-button" type="button" data-return-draft>退回草稿</button>
+              <p class="review-feedback-record" data-review-feedback-record hidden></p>
+            </section>
+            <p class="admin-feedback" data-admin-feedback role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="panel admin-agent-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">智能体</p>
+              <h3>自动巡检 V1</h3>
+            </div>
+            <span class="status-pill">待审核</span>
+          </div>
+          <div class="agent-job-list">
+            <article>
+              <span>当前入口</span>
+              <strong>每天北京时间 11:00、20:00 巡检</strong>
+              <small>每轮最多生成 3 条草稿；中扑网和 CPG 优先，来源均来自白名单。</small>
+            </article>
+            <article>
+              <span>内容生成边界</span>
+              <strong>自动保存为草稿，不自动发布</strong>
+              <small>人物、奖金、赛果、时间地点会在事实检查区提示人工复核。</small>
+            </article>
+            <article>
+              <span>合规提醒</span>
+              <strong>只处理文字与图片</strong>
+              <small>不抓取视频；图片使用来源页公开链接，客户端只展示已审核内容。</small>
+            </article>
+          </div>
+          <div class="admin-audit">
+            <div class="audit-heading">
+              <strong>最近操作</strong>
+              <small>不记录密码和正文</small>
+            </div>
+            <div data-audit-list>登录后加载操作日志。</div>
+          </div>
+          <section class="admin-feedback-summary" aria-labelledby="admin-feedback-summary-title">
+            <div class="audit-heading">
+              <div>
+                <p class="eyebrow">本地测试</p>
+                <h4 id="admin-feedback-summary-title">报告反馈概览</h4>
+              </div>
+              <small data-feedback-total>0 条</small>
+            </div>
+            <div class="admin-feedback-stats">
+              <div><span>很有帮助</span><strong data-feedback-helpful>0</strong></div>
+              <div><span>一般</span><strong data-feedback-neutral>0</strong></div>
+              <div><span>不太对</span><strong data-feedback-negative>0</strong></div>
+            </div>
+            <p data-feedback-insight>等待第一条测试反馈。</p>
+            <div data-feedback-recent-list></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="news-store.js?v=news-agent-v3"></script>
+    <script src="feedback-store.js?v=local-feedback-v1"></script>
+  <script src="news-admin.js?v=cloud-api-v2"></script>
+  </body>
+</html>
